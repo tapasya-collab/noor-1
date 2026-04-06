@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOOR - Where Tradition Meets Elegance. Experience the finest Indian culinary artistry in a luxurious ambiance.">
+    <title>NOOR | Luxury Fine Dining Experience</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== CSS VARIABLES & RESET ===== */
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #111111;
+            --surface: rgba(25, 25, 25, 0.85);
+            --surface-glass: rgba(30, 30, 30, 0.65);
+            
+            /* Gold Palette */
+            --gold-primary: #d4af37;
+            --gold-light: #e6c06b;
+            --gold-dark: #a67c00;
+            --gold-glow: rgba(212, 175, 55, 0.45);
+            --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+            
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-muted: #a3a3a3;
+            
+            /* UI Elements */
+            --border-color: rgba(212, 175, 55, 0.25);
+            --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 15px 45px rgba(0, 0, 0, 0.7);
+            --shadow-gold: 0 0 25px rgba(212, 175, 55, 0.35);
+            
+            --transition-normal: 300ms ease;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-full: 9999px;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html { 
+            scroll-behavior: smooth; 
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(212, 175, 55, 0.2);
+            border-top: 4px solid var(--gold-primary);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+            margin-bottom: 2rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.4rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+        }
+        
+        nav.scrolled {
+            padding: 0.9rem 5%;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color var(--transition-normal);
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-primary);
+        }
+        
+        .mobile-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO VIDEO SECTION ===== */
+        .hero-video {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-video::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.7) 100%);
+            z-index: -1;
+        }
+
+        .hero-video::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 5%;
+            max-width: 900px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1.5rem;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold-primary);
+            border-radius: var(--border-radius-full);
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--gold-primary) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 1rem 2.2rem;
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: var(--border-radius-full);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-full);
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, #fff 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== MENU SECTION WITH IMAGES ===== */
+        .menu-section {
+            background: var(--bg-secondary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-primary);
+            box-shadow: var(--shadow-lg), var(--shadow-gold);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-item-content {
+            padding: 1.8rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-item .price {
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .menu-item-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0.25rem 0.7rem;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            padding: 6rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            transform: translateY(10px);
+            transition: transform var(--transition-normal);
+        }
+
+        .gallery-item:hover .gallery-overlay h4 {
+            transform: translateY(0);
+        }
+
+        /* ===== VIDEO SECTION ===== */
+        .video-section {
+            padding: 6rem 5%;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            background: var(--bg-tertiary);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            gap: 1rem;
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            opacity: 0.6;
+        }
+
+        .video-placeholder p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .mobile-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 85%;
+                height: 100vh;
+                background: rgba(5, 5, 5, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right var(--transition-normal);
+                backdrop-filter: blur(12px);
+                border-left: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        /* ===== REVEAL ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+        <div class="loader-text">NOOR</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">✦ NOOR</a>
+        <button class="mobile-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#kitchen">Kitchen</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Video Section -->
+    <section class="hero-video" id="home">
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920">
+            <source src="https://cdn.coverr.co/videos/coverr-chef-preparing-food-1606/1080p.mp4" type="video/mp4">
+            <!-- Fallback image if video fails -->
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920" alt="NOOR Restaurant">
+        </video>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> ESTABLISHED 2018
+            </div>
+            <h1>Welcome to NOOR</h1>
+            <p>Experience luxury dining where tradition meets elegance. Every dish tells a story of heritage and innovation.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn">
+                    <i class="fas fa-utensils"></i> View Menu
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-calendar-alt"></i> Reserve Table
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section with Images -->
+    <section class="section menu-section" id="menu">
+        <div class="section-header reveal">
+            <span class="section-tag">Our Signature Dishes</span>
+            <h2 class="section-title">Culinary Masterpieces</h2>
+            <p class="subtitle">Each dish crafted with premium ingredients and centuries-old recipes</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1604908177522-402b9c6cbd1e?w=800&q=80" 
+                     alt="Butter Chicken" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Butter Chicken</h3>
+                        <span class="price">₹1,250</span>
+                    </div>
+                    <p>Tandoor-roasted chicken in silky tomato-cashew gravy, finished with cream and fenugreek.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-fire"></i> Signature</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 20 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1603898037225-7dc5a68c1b02?w=800&q=80" 
+                     alt="Paneer Tikka" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Paneer Tikka Royal</h3>
+                        <span class="price">₹720</span>
+                    </div>
+                    <p>Cottage cheese marinated in hung curd and roasted bell peppers, smoked with cloves.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-leaf"></i> Vegetarian</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 15 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80" 
+                     alt="Biryani" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Royal Biryani</h3>
+                        <span class="price">₹950</span>
+                    </div>
+                    <p>Aromatic basmati rice layered with tender meat, saffron, and traditional spices.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-crown"></i> Royal</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 30 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&q=80" 
+                     alt="Dal Makhani" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Dal Bukhara</h3>
+                        <span class="price">₹680</span>
+                    </div>
+                    <p>Black lentils simmered overnight with butter, garlic, and smoked charcoal.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-leaf"></i> Vegetarian</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=80" 
+                     alt="Tandoori Platter" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Tandoori Platter</h3>
+                        <span class="price">₹1,450</span>
+                    </div>
+                    <p>Assorted grilled meats and vegetables from the clay oven, served with mint chutney.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-fire"></i> Chef's Choice</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 25 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" 
+                     alt="Curry" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1603898037225-7dc5a68c1b02?w=800&q=80'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3>Rogan Josh</h3>
+                        <span class="price">₹1,150</span>
+                    </div>
+                    <p>Slow-cooked lamb in authentic Kashmiri spice blend with aromatic gravy.</p>
+                    <div class="menu-item-meta">
+                        <span class="tag"><i class="fas fa-pepper-hot"></i> Spicy</span>
+                        <span class="tag"><i class="fas fa-clock"></i> 25 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header reveal">
+            <span class="section-tag">Visual Journey</span>
+            <h2 class="section-title">Gallery</h2>
+            <p class="subtitle">A glimpse into the NOOR experience</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" 
+                     alt="Restaurant Interior" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Elegant Ambiance</h4>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1555992336-03a23c6c4a2b?w=800&q=80" 
+                     alt="Fine Dining" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Fine Dining Setup</h4>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=80" 
+                     alt="Chef at Work" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1577106263724-2c8e03bfe9f4?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Master Chefs</h4>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" 
+                     alt="Food Presentation" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Artful Presentation</h4>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80" 
+                     alt="Private Dining" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Private Dining</h4>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=800&q=80" 
+                     alt="Bar Area" 
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80'">
+                <div class="gallery-overlay">
+                    <h4>Premium Bar</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="kitchen">
+        <div class="section-header reveal">
+            <span class="section-tag">Behind The Scenes</span>
+            <h2 class="section-title">Our Kitchen Story</h2>
+            <p class="subtitle">Watch our culinary artists craft perfection</p>
+        </div>
+
+        <div class="video-container reveal">
+            <video controls poster="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1280">
+                <source src="https://cdn.coverr.co/videos/coverr-food-preparation-1572/1080p.mp4" type="video/mp4">
+                <!-- Fallback content -->
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Video: Kitchen Preparation</p>
+                </div>
+            </video>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2024 NOOR Restaurant. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <i class="fas fa-map-marker-alt" style="color: var(--gold-primary);"></i> 
+            42, Heritage Lane, New Delhi | 
+            <i class="fas fa-phone" style="color: var(--gold-primary);"></i> 
+            +91 11 4050 6789
+        </p>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                setTimeout(() => preloader.remove(), 600);
+            }, 1200);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Video error handling
+        document.querySelectorAll('video').forEach(video => {
+            video.addEventListener('error', function() {
+                // If video fails, show poster image or placeholder
+                this.style.display = 'none';
+                const placeholder = this.nextElementSibling;
+                if (placeholder && placeholder.classList.contains('video-placeholder')) {
+                    placeholder.style.display = 'flex';
+                }
+            });
+        });
+
+        // Image error handling with better fallbacks
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                // Fallback to a generic food image if specific image fails
+                this.src = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80';
+                this.alt = 'NOOR Restaurant';
+            });
+        });
+    </script>
+</body>
+</html>
